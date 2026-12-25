@@ -1,0 +1,524 @@
+{
+ "_sumber": "situs/konten/karya.json lewat skrip/ambil.py",
+ "profil": {
+  "nama": "Defsa Yurinda",
+  "peran": "Mahasiswa S1 Teknik Sipil, Universitas Jambi",
+  "pendidikan": [
+   {
+    "judul": "S1 Teknik Sipil",
+    "tempat": "Fakultas Sains dan Teknologi, Universitas Jambi",
+    "waktu": "semester 7 pada 2026"
+   }
+  ],
+  "prestasi": [
+   {
+    "judul": "Juara 2 Indonesian Geotechnical Challenge (IGC) 2026",
+    "tempat": "HATTI, Pertemuan Ilmiah Tahunan HATTI XXX, Jakarta",
+    "waktu": "November 2026",
+    "keterangan": "Tim HIMATESI UNJA; peringkat 1 dari 5 finalis di tahap pertama.",
+    "karya": "igc-2026"
+   },
+   {
+    "judul": "Peringkat 1 dari 5 finalis, tahap pertama IGC 2026",
+    "tempat": "HATTI",
+    "waktu": "September 2026",
+    "keterangan": "Back-analysis dan optimasi kelompok tiang dengan PLAXIS 3D.",
+    "karya": "igc-2026-tahap-1"
+   }
+  ],
+  "pengalaman": [
+   {
+    "judul": "Asisten Laboratorium Praktikum Mekanika Tanah",
+    "tempat": "Laboratorium Teknik, Fakultas Sains dan Teknologi, Universitas Jambi",
+    "waktu": "Semester ganjil 2026/2027",
+    "keterangan": "Mendampingi dan mengawasi jalannya praktikum, lalu memeriksa laporan praktikum mahasiswa.",
+    "karya": "asisten-lab"
+   },
+   {
+    "judul": "Kerja Praktik, bagian Quality Control",
+    "tempat": "Proyek gedung pusat perbelanjaan, di pihak kontraktor pelaksana",
+    "waktu": "1 Juli – 1 September 2026",
+    "keterangan": "Membantu pengawasan dan inspeksi pekerjaan fondasi tiang bor, pile cap, ground water tank, serta pembesian balok dan pelat lantai.",
+    "karya": "kerja-praktik"
+   },
+   {
+    "judul": "Asisten Dosen Menggambar Struktur Bangunan",
+    "tempat": "Program Studi Teknik Sipil, Universitas Jambi",
+    "waktu": "2025",
+    "keterangan": "Membantu asistensi tugas gambar struktur bangunan, lalu memeriksa dan menilai tugas mahasiswa.",
+    "karya": "asisten-dosen"
+   }
+  ],
+  "perangkat_lunak": [
+   {
+    "tingkat": "Menengah",
+    "daftar": "Microsoft Word, Excel, PowerPoint, AutoCAD, Revit"
+   },
+   {
+    "tingkat": "Dasar",
+    "daftar": "ETABS, SAP2000, PLAXIS (2D dan 3D), AllPile"
+   },
+   {
+    "tingkat": "Sedang dipelajari",
+    "daftar": "Git, GitHub"
+   }
+  ]
+ },
+ "jenis": [
+  "Lomba",
+  "Perhitungan",
+  "Pemodelan",
+  "Gambar/DED",
+  "Kajian dan tugas kuliah",
+  "Praktikum dan asisten lab",
+  "Kerja praktik",
+  "Alat (GeoSR)"
+ ],
+ "karya": [
+  {
+   "id": "igc-2026",
+   "judul": "Kelompok tiang HDPE penahan beban lateral",
+   "acara": "Indonesian Geotechnical Challenge (IGC) 2026, HATTI",
+   "tahun": 2026,
+   "jenis": [
+    "Lomba",
+    "Perhitungan",
+    "Pemodelan"
+   ],
+   "hasil": "Juara 2; peringkat 1 dari 5 finalis di tahap pertama",
+   "unggulan": true,
+   "alat": [
+    "PLAXIS 3D",
+    "AllPile",
+    "Microsoft Excel",
+    "Python"
+   ],
+   "gambar": "karya/igc-2026.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/igc-2026/index.html"
+  },
+  {
+   "id": "igc-2026-tahap-1",
+   "judul": "Back-analysis dan optimasi kelompok 12 tiang dengan PLAXIS 3D",
+   "acara": "Indonesian Geotechnical Challenge (IGC) 2026, HATTI, tahap penyisihan",
+   "tahun": 2026,
+   "jenis": [
+    "Lomba",
+    "Pemodelan",
+    "Perhitungan"
+   ],
+   "hasil": "Peringkat 1 dari 5 finalis tahap pertama",
+   "unggulan": true,
+   "alat": [
+    "PLAXIS 3D",
+    "Microsoft Excel"
+   ],
+   "gambar": null,
+   "url": "https://geosr-lab.github.io/portofolio/karya/igc-2026-tahap-1/index.html"
+  },
+  {
+   "id": "lomba-lereng-2026",
+   "judul": "Lereng taman bertulang geogrid rPET setinggi 10 m di atas clay shale",
+   "acara": "Lomba desain geoteknik tingkat nasional, tahap penyisihan",
+   "tahun": 2026,
+   "jenis": [
+    "Lomba",
+    "Perhitungan",
+    "Pemodelan",
+    "Gambar/DED"
+   ],
+   "hasil": "FK global statis 2,000 dan gempa 1,370 (SSAP2010); proposal 79 halaman + DED 12 lembar + model 3D",
+   "unggulan": true,
+   "alat": [
+    "SSAP2010",
+    "FLAC/Slope",
+    "LibreCAD",
+    "Microsoft Excel",
+    "Python",
+    "Three.js"
+   ],
+   "gambar": "karya/lomba-lereng-2026.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/lomba-lereng-2026/index.html"
+  },
+  {
+   "id": "geosr",
+   "judul": "GeoSR: alat olah data praktikum dan kalkulator geoteknik",
+   "acara": "Proyek pribadi, terbuka di GitHub",
+   "tahun": 2026,
+   "jenis": [
+    "Alat (GeoSR)",
+    "Praktikum dan asisten lab",
+    "Perhitungan"
+   ],
+   "hasil": "18 alat praktikum, 6 kalkulator, bank soal",
+   "unggulan": true,
+   "alat": [
+    "HTML, CSS, JavaScript",
+    "Python",
+    "Git, GitHub"
+   ],
+   "gambar": "karya/geosr.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/geosr/index.html"
+  },
+  {
+   "id": "rs-batanghari",
+   "judul": "Rumah sakit 6 lantai di tanah lunak tepi sungai: dari bor tanah sampai RAB dan jadwal",
+   "acara": "Studi kasus perencanaan terpadu (data simulasi)",
+   "tahun": 2026,
+   "jenis": [
+    "Perhitungan",
+    "Pemodelan",
+    "Gambar/DED",
+    "Kajian dan tugas kuliah"
+   ],
+   "hasil": "RAB Rp 286,22 miliar, jadwal 98 minggu, 64 lembar DED, Laporan Akhir 52 halaman",
+   "unggulan": true,
+   "alat": [
+    "BIMCraft",
+    "CADCraft",
+    "IfcOpenShell",
+    "OpenSees",
+    "Blender",
+    "Python"
+   ],
+   "gambar": "karya/rs-batanghari.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/rs-batanghari/index.html"
+  },
+  {
+   "id": "asisten-lab",
+   "judul": "Asisten Laboratorium Praktikum Mekanika Tanah",
+   "acara": "Laboratorium Teknik, Fakultas Sains dan Teknologi, Universitas Jambi",
+   "tahun": 2026,
+   "jenis": [
+    "Praktikum dan asisten lab"
+   ],
+   "hasil": "Semester ganjil 2026/2027",
+   "unggulan": false,
+   "alat": [],
+   "gambar": null,
+   "url": "https://geosr-lab.github.io/portofolio/karya/asisten-lab/index.html"
+  },
+  {
+   "id": "kerja-praktik",
+   "judul": "Kerja praktik: quality control fondasi tiang bor",
+   "acara": "Proyek gedung pusat perbelanjaan di Sumatra, di pihak kontraktor pelaksana",
+   "tahun": 2026,
+   "jenis": [
+    "Kerja praktik",
+    "Perhitungan"
+   ],
+   "hasil": "1 Juli – 1 September 2026",
+   "unggulan": true,
+   "alat": [
+    "Microsoft Excel"
+   ],
+   "gambar": "karya/kerja-praktik.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/kerja-praktik/index.html"
+  },
+  {
+   "id": "asisten-dosen",
+   "judul": "Asisten Dosen Menggambar Struktur Bangunan",
+   "acara": "Program Studi Teknik Sipil, Universitas Jambi",
+   "tahun": 2025,
+   "jenis": [
+    "Praktikum dan asisten lab",
+    "Gambar/DED"
+   ],
+   "hasil": "2025",
+   "unggulan": false,
+   "alat": [],
+   "gambar": null,
+   "url": "https://geosr-lab.github.io/portofolio/karya/asisten-dosen/index.html"
+  },
+  {
+   "id": "karhutla-muaro-jambi",
+   "judul": "Kajian risiko kebakaran hutan dan lahan di Kabupaten Muaro Jambi",
+   "acara": "Tugas besar mata kuliah Manajemen Bencana, Universitas Jambi",
+   "tahun": 2026,
+   "jenis": [
+    "Kajian dan tugas kuliah",
+    "Perhitungan"
+   ],
+   "hasil": "4 dari 11 kecamatan berisiko tinggi",
+   "unggulan": false,
+   "alat": [
+    "Microsoft Excel"
+   ],
+   "gambar": "karya/karhutla-muaro-jambi.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/karhutla-muaro-jambi/index.html"
+  },
+  {
+   "id": "msb2-gedung-4-lantai",
+   "judul": "Gambar kerja struktur gedung 4 lantai (62 lembar)",
+   "acara": "Tugas besar Menggambar Struktur Bangunan 2, Universitas Jambi",
+   "tahun": 2026,
+   "jenis": [
+    "Gambar/DED"
+   ],
+   "hasil": "62 lembar A3: arsitektur, struktur atas, fondasi, detail",
+   "unggulan": true,
+   "alat": [
+    "Autodesk Revit",
+    "AutoCAD"
+   ],
+   "gambar": "karya/msb2-gedung-4-lantai.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/msb2-gedung-4-lantai/index.html"
+  },
+  {
+   "id": "rab-rumah-2-lantai",
+   "judul": "RAB dan jadwal rumah tinggal 2 lantai",
+   "acara": "Tugas besar Perencanaan, Biaya dan Penjadwalan Proyek, Universitas Jambi",
+   "tahun": 2026,
+   "jenis": [
+    "Perhitungan",
+    "Gambar/DED"
+   ],
+   "hasil": "Rp2.139.807.000, 24 minggu",
+   "unggulan": true,
+   "alat": [
+    "Microsoft Excel",
+    "Autodesk Revit",
+    "AutoCAD"
+   ],
+   "gambar": "karya/rab-rumah-2-lantai.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/rab-rumah-2-lantai/index.html"
+  },
+  {
+   "id": "respons-spektrum-gempa",
+   "judul": "Respons spektrum desain gempa (SNI 1726:2019)",
+   "acara": "Tugas Dinamika Struktur, Universitas Jambi",
+   "tahun": 2026,
+   "jenis": [
+    "Perhitungan"
+   ],
+   "hasil": "SDS 0,384 g; SD1 0,475 g; kelas situs SD",
+   "unggulan": false,
+   "alat": [
+    "Microsoft Excel"
+   ],
+   "gambar": null,
+   "url": "https://geosr-lab.github.io/portofolio/karya/respons-spektrum-gempa/index.html"
+  },
+  {
+   "id": "bore-pile-nspt",
+   "judul": "Fondasi kelompok tiang bor dari data N-SPT",
+   "acara": "Tugas besar Teknik Pondasi II, Universitas Jambi",
+   "tahun": 2026,
+   "jenis": [
+    "Perhitungan"
+   ],
+   "hasil": "4 tiang D46 cm, L 16 m; FS 1,036 terhadap 400 ton",
+   "unggulan": false,
+   "alat": [
+    "Microsoft Excel"
+   ],
+   "gambar": null,
+   "url": "https://geosr-lab.github.io/portofolio/karya/bore-pile-nspt/index.html"
+  },
+  {
+   "id": "drainase-perumahan",
+   "judul": "Perencanaan ulang drainase perumahan dengan sumur resapan",
+   "acara": "Tugas besar Drainase Perkotaan, Universitas Jambi",
+   "tahun": 2026,
+   "jenis": [
+    "Perhitungan"
+   ],
+   "hasil": "Sumur resapan mengurangi limpasan 64,2 %",
+   "unggulan": false,
+   "alat": [
+    "Microsoft Excel"
+   ],
+   "gambar": null,
+   "url": "https://geosr-lab.github.io/portofolio/karya/drainase-perumahan/index.html"
+  },
+  {
+   "id": "kuda-kuda-baja",
+   "judul": "Perencanaan kuda-kuda baja profil siku (LRFD)",
+   "acara": "Project based learning Struktur Baja I, Universitas Jambi",
+   "tahun": 2025,
+   "jenis": [
+    "Perhitungan",
+    "Gambar/DED"
+   ],
+   "hasil": "Desain batang, sambungan baut, dan gambar detail buhul",
+   "unggulan": false,
+   "alat": [
+    "AutoCAD",
+    "Microsoft Excel"
+   ],
+   "gambar": "karya/kuda-kuda-baja.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/kuda-kuda-baja/index.html"
+  },
+  {
+   "id": "struktur-beton",
+   "judul": "Perencanaan pelat dan balok beton bertulang",
+   "acara": "Project based learning Struktur Beton I, Universitas Jambi",
+   "tahun": 2025,
+   "jenis": [
+    "Perhitungan",
+    "Gambar/DED"
+   ],
+   "hasil": "Hitungan penulangan dan 6 lembar gambar pendetailan",
+   "unggulan": false,
+   "alat": [
+    "AutoCAD",
+    "Microsoft Excel"
+   ],
+   "gambar": "karya/struktur-beton.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/struktur-beton/index.html"
+  },
+  {
+   "id": "geometrik-jalan",
+   "judul": "Perancangan geometrik jalan arteri",
+   "acara": "Tugas besar Perancangan Geometrik Jalan, Universitas Jambi",
+   "tahun": 2025,
+   "jenis": [
+    "Perhitungan",
+    "Gambar/DED"
+   ],
+   "hasil": "Trase di peta kontur, tikungan S-C-S, VR 80 km/jam",
+   "unggulan": false,
+   "alat": [
+    "AutoCAD",
+    "Global Mapper",
+    "Microsoft Excel"
+   ],
+   "gambar": "karya/geometrik-jalan.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/geometrik-jalan/index.html"
+  },
+  {
+   "id": "dokumen-k3-erp",
+   "judul": "Dokumen K3 dan emergency response plan proyek PLTA",
+   "acara": "Tugas Keselamatan dan Kesehatan Kerja Konstruksi, Universitas Jambi",
+   "tahun": 2026,
+   "jenis": [
+    "Kajian dan tugas kuliah"
+   ],
+   "hasil": "Limbah B3, ERP, SOP tumpahan dan kebakaran",
+   "unggulan": false,
+   "alat": [
+    "Microsoft Word",
+    "AutoCAD"
+   ],
+   "gambar": null,
+   "url": "https://geosr-lab.github.io/portofolio/karya/dokumen-k3-erp/index.html"
+  },
+  {
+   "id": "praktikum-mektan",
+   "judul": "Praktikum Mekanika Tanah: 15 pengujian lapangan dan laboratorium",
+   "acara": "Praktikum Mekanika Tanah, Universitas Jambi",
+   "tahun": 2024,
+   "jenis": [
+    "Praktikum dan asisten lab"
+   ],
+   "hasil": "Laporan lengkap ±190 halaman",
+   "unggulan": false,
+   "alat": [
+    "Microsoft Excel",
+    "Microsoft Word"
+   ],
+   "gambar": null,
+   "url": "https://geosr-lab.github.io/portofolio/karya/praktikum-mektan/index.html"
+  },
+  {
+   "id": "etabs-asrama",
+   "judul": "Model ETABS gedung asrama mahasiswa",
+   "acara": "Tugas besar Dinamika Struktur, Universitas Jambi",
+   "tahun": 2026,
+   "jenis": [
+    "Pemodelan",
+    "Perhitungan"
+   ],
+   "hasil": "Model 3D rangka beton, desain ACI 318-19",
+   "unggulan": false,
+   "alat": [
+    "ETABS",
+    "AutoCAD"
+   ],
+   "gambar": "karya/etabs-asrama.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/etabs-asrama/index.html"
+  },
+  {
+   "id": "mohr-coulomb-tangki",
+   "judul": "Tinggi air maksimum tangki di tepi lereng (Mohr–Coulomb)",
+   "acara": "Weekly challenge Mekanika Tanah Lanjut, Universitas Jambi",
+   "tahun": 2026,
+   "jenis": [
+    "Perhitungan"
+   ],
+   "hasil": "Hmax = 7,46 m",
+   "unggulan": false,
+   "alat": [
+    "Microsoft Excel"
+   ],
+   "gambar": null,
+   "url": "https://geosr-lab.github.io/portofolio/karya/mohr-coulomb-tangki/index.html"
+  },
+  {
+   "id": "kolom-spcolumn",
+   "judul": "Mode keruntuhan kolom dan diagram interaksi P–M",
+   "acara": "Tugas besar Struktur Beton II, Universitas Jambi",
+   "tahun": 2025,
+   "jenis": [
+    "Perhitungan",
+    "Pemodelan"
+   ],
+   "hasil": "Analisis kolom dengan spColumn",
+   "unggulan": false,
+   "alat": [
+    "spColumn",
+    "Microsoft Excel"
+   ],
+   "gambar": "karya/kolom-spcolumn.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/kolom-spcolumn/index.html"
+  },
+  {
+   "id": "indeks-kondisi-perkerasan",
+   "judul": "Survei indeks kondisi perkerasan ruas jalan 2 km",
+   "acara": "Tugas Perancangan, Pelaksanaan dan Pemeliharaan Perkerasan Jalan, Universitas Jambi",
+   "tahun": 2025,
+   "jenis": [
+    "Perhitungan",
+    "Kajian dan tugas kuliah"
+   ],
+   "hasil": "IKP ruas 99,08 (sangat baik)",
+   "unggulan": false,
+   "alat": [
+    "Microsoft Excel"
+   ],
+   "gambar": null,
+   "url": "https://geosr-lab.github.io/portofolio/karya/indeks-kondisi-perkerasan/index.html"
+  },
+  {
+   "id": "neraca-air-irigasi",
+   "judul": "Neraca air dan kebutuhan air irigasi",
+   "acara": "Tugas besar Irigasi dan Bangunan Air, Universitas Jambi",
+   "tahun": 2025,
+   "jenis": [
+    "Perhitungan"
+   ],
+   "hasil": "Daerah irigasi 2.468 ha, pola tanam tiga musim",
+   "unggulan": false,
+   "alat": [
+    "Microsoft Excel"
+   ],
+   "gambar": null,
+   "url": "https://geosr-lab.github.io/portofolio/karya/neraca-air-irigasi/index.html"
+  },
+  {
+   "id": "gambar-rumah-sem1",
+   "judul": "Gambar kerja rumah tinggal 2 lantai (29 lembar)",
+   "acara": "Tugas besar Menggambar Struktur Bangunan 1, Universitas Jambi",
+   "tahun": 2023,
+   "jenis": [
+    "Gambar/DED"
+   ],
+   "hasil": "Arsitektur, struktur, utilitas, dan detail",
+   "unggulan": false,
+   "alat": [
+    "AutoCAD"
+   ],
+   "gambar": "karya/gambar-rumah-sem1.webp",
+   "url": "https://geosr-lab.github.io/portofolio/karya/gambar-rumah-sem1/index.html"
+  }
+ ]
+}
