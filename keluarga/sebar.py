@@ -5,7 +5,7 @@ from pathlib import Path
 INI = Path(__file__).resolve().parent
 AKAR = INI.parents[1]
 TUJUAN = [INI.parent / "app/public", AKAR / "11 BIM Studio/app/public", AKAR / "situs/docs/assets",
-          AKAR.parent / "Pratikum Mekanika Tanah/bahan perbaikan web/repo-git/docs/assets"]
+          AKAR.parents[1] / "Semster 7/Pratikum Mekanika Tanah/bahan perbaikan web/repo-git/docs/assets"]
 isi = (INI / "menu-defsa.js").read_bytes()
 beda = 0
 for t in TUJUAN:
