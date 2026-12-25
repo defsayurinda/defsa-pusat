@@ -240,6 +240,7 @@ html:not(.js) [role=tablist], .js [role=tabpanel] h3 { display: none; }
   .alur li:not(:last-child)::after { left: 50%; top: calc(100% + .35rem); transform: translateX(-50%) rotate(135deg); }
 }
 @media (max-width: 700px) {
+  .nama, .sumber, .kaki li a, .alat li a, .skill-luar a { display: inline-flex; align-items: center; min-height: 44px; }
   .tabel-mcp { min-width: 0; }
   .tabel-mcp thead { position: absolute; clip-path: inset(50%); }
   .tabel-mcp tr { display: block; padding: 1rem 0; border-bottom: 1px solid var(--garis-malam); }

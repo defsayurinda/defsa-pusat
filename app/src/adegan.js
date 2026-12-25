@@ -41,6 +41,7 @@ export function buatAdegan(wadah, dasar, hemat) {
     lapangan?.update(minggu, performance.now(), false);
     studio.waktu(performance.now() / 1000);
     studio.render(kamera, cepat);
+    return minggu;
   };
   const langkah = (waktu) => {
     raf = 0;
@@ -97,7 +98,7 @@ export function buatAdegan(wadah, dasar, hemat) {
   return {
     selesai,
     maju(p) { if (p !== tuju) { tuju = p; minta(); } },
-    langsung(p, cepat = false) { tuju = kini = p; if (siap) susun(cepat); },
+    langsung(p, cepat = false) { tuju = kini = p; return siap ? susun(cepat) : 0; },
     jeda(x) { jeda = x; minta(); },
     tampak(x) { terlihat = x; if (x) minta(); },
   };
