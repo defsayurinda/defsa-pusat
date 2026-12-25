@@ -1,12 +1,12 @@
-"""Ambil isi dari proyek sebelah: karya + CV dari situs portofolio, model 3D dari BIM Studio.
+"""Ambil isi dari proyek sebelah: karya + CV dari situs portofolio, mesin dan model 3D dari BIM Studio.
 
   python skrip/ambil.py      (jalankan dari mana saja; folder `situs` dan `11 BIM Studio` harus bersebelahan)
 
-Hasil: app/isi/karya.json, app/public/karya/*.webp, app/public/model/rs.glb. Jangan ubah hasilnya dengan tangan:
-ubah di `situs/konten/karya.json`, lalu jalankan lagi.
+Hasil: app/isi/karya.json, app/public/karya/*.webp, app/public/studio/, app/src/studio.ts, app/src/alat.ts. Jangan ubah hasilnya dengan tangan:
+ubah di `situs/konten/karya.json`, atau di BIM Studio, lalu jalankan lagi.
 """
 import json
-import struct
+import shutil
 from pathlib import Path
 
 from PIL import Image
@@ -43,48 +43,56 @@ def karya():
     print(len(keluar), "karya,", len(dipakai), "sampul")
 
 
-# tipe elemen di model -> nama bahan di app/src/adegan.js; yang tidak ada di sini memakai warna kategorinya
-BAHAN = [("FS-Kaca", "kaca"), ("FS-PanelPutih", "putih"), ("FS-PanelAbuTua", "tua"), ("FS-PanelAbu", "abu"),
-         ("RSTB Pohon", "daun"), ("RSTB Mobil:Merah", "merah"), ("RSTB Mobil:Hitam", "tua"), ("RSTB Mobil:Hijau", "hijau"),
-         ("RSTB Mobil", "putih"), ("RSTB Motor", "tua"), ("RSTB Lampu", "abu"), ("RSTB Huruf", "biru"), ("RSTB Logo", "merah"),
-         ("TP-Aspal", "aspal"), ("TP-Beton", "abu"), ("TP-Paving", "paving"), ("TP-Marka", "putih"), ("TP-Atap", "abu"),
-         ("TP-Kanopi", "putih"), ("TP-Overstek", "putih"), ("PG-", "putih"), ("BT-", "abu")]
+def rencana():
+    """Minggu [muncul, selesai] tiap elemen. Aturannya sama dengan rencana4d() di BIM Studio, app/src/tab-jadwal.ts."""
+    baca = lambda n: json.loads((BIM / "data" / n).read_text(encoding="utf-8"))
+    ox, oy, oz = baca("model.json")["koordinat"]["offset_ifc_m"]
+    tugas = baca("jadwal.json")["tugas"]
+    total = max(t["selesai_minggu"] for t in tugas)
+    cocok = lambda f, e: all(not f.get(k) or e[k] in f[k] for k in ("kategori", "kelompok", "lantai"))
+    skor = lambda f: (2 if f.get("kelompok") else 0) + (1 if f.get("lantai") else 0) + (0.5 if f.get("kategori") else 0)
+    per, plan = {}, {}
+    for e in baca("elemen.json")["elemen"]:
+        if e["mesh"] == "pohon":
+            continue
+        kode, terbaik = None, -1
+        for t in tugas:
+            for f in t["tautan_4d"]:
+                if cocok(f, e) and skor(f) > terbaik:
+                    terbaik, kode = skor(f), t["kode"]
+        if not kode and e["kategori"] == "struktur" and (e["lantai"] == "B1" or e["kelompok"] == "Pelat lantai"):
+            kode = "GAL"
+        if not kode:
+            plan[e["id"]] = [total - 4, total - 3]
+            continue
+        k = e["kotak_m"]
+        per.setdefault(kode, []).append(((k[0] + k[3]) / 2 - ox, (k[2] + k[5]) / 2 - oz, e["level"], e["id"]))
+    for t in tugas:
+        isi = per.get(t["kode"], [])
+        isi.sort(key=(lambda x: (x[0], x[1])) if t["kode"] == "GAL" else (lambda x: (x[2], round(x[1]), x[0])))
+        dur = t["durasi_minggu"]
+        aktif = min(dur, max(2, dur * 0.25))
+        for i, x in enumerate(isi):
+            a = t["mulai_minggu"] + (i / (len(isi) - 1) if len(isi) > 1 else 0) * (dur - aktif)
+            plan[x[3]] = [round(a, 2), round(a + aktif, 2)]
+    return {"tugas": {t["kode"]: [t["mulai_minggu"], t["selesai_minggu"]] for t in tugas}, "elemen": plan}
 
 
-def model():
-    """Urutkan segitiga per bahan (dari tipe elemen), lalu buang daftar ID elemen supaya unduhan lebih kecil."""
-    b = (BIM / "data/model.glb").read_bytes()
-    tipe = {x["id"]: x.get("tipe") or "" for x in json.loads((BIM / "data/elemen.json").read_text(encoding="utf-8"))["elemen"]}
-    n = struct.unpack("<I", b[12:16])[0]
-    j, kepala, biner = json.loads(b[20:20 + n]), b[20 + n:28 + n], bytearray(b[28 + n:])
-    for x in j["nodes"]:
-        prim = j["meshes"][x["mesh"]]["primitives"]
-        assert len(prim) == 1, "model berubah: lebih dari satu primitif per mesh"
-        a = j["accessors"][prim[0]["indices"]]
-        v = j["bufferViews"][a["bufferView"]]
-        lebar = {5123: 2, 5125: 4}[a["componentType"]] * 3  # byte per segitiga
-        awal = v.get("byteOffset", 0) + a.get("byteOffset", 0)
-        lama = bytes(biner[awal:awal + a["count"] // 3 * lebar])
-        kotak, terpakai = {}, 0
-        for id_, mulai, jumlah in x["extras"].pop("elemen"):
-            nama = next((w for t, w in BAHAN if tipe.get(id_, "").startswith(t)), "")
-            kotak.setdefault(nama, []).append(lama[mulai * lebar:(mulai + jumlah) * lebar])
-            terpakai += jumlah
-        assert terpakai == a["count"] // 3, f"{x['name']}: rentang elemen tidak menutup semua segitiga"
-        baru, grup = b"", []
-        for nama, potong in kotak.items():
-            isi = b"".join(potong)
-            grup.append([nama, len(baru) // lebar * 3, len(isi) // lebar * 3])
-            baru += isi
-        biner[awal:awal + len(baru)] = baru
-        x["extras"]["grup"] = grup
-    t = json.dumps(j, separators=(",", ":"), ensure_ascii=False).encode()
-    t += b" " * (-len(t) % 4)
-    isi = b[:8] + struct.pack("<I", 28 + len(t) + len(biner)) + struct.pack("<I", len(t)) + b[16:20] + t + kepala + bytes(biner)
-    (AKAR / "app/public/model/rs.glb").write_bytes(isi)
-    print("model", len(b), "->", len(isi), "byte")
+def studio():
+    """Mesin 3D, alat lapangan, dan asetnya: satu sumber di BIM Studio, di sini hanya salinan."""
+    for n in ("studio.ts", "alat.ts"):
+        isi = (BIM / "app/src" / n).read_text(encoding="utf-8")
+        (AKAR / "app/src" / n).write_text(f"// SALINAN dari bim-studio app/src/{n} (skrip/ambil.py). Ubah di sana, bukan di sini.\n" + isi, encoding="utf-8", newline="\n")
+    tujuan = AKAR / "app/public/studio"
+    shutil.rmtree(tujuan, ignore_errors=True)
+    shutil.copytree(BIM / "data/studio", tujuan)
+    for n in ("model.glb", "model.json"):
+        shutil.copy2(BIM / "data" / n, tujuan / n)
+    r = rencana()
+    (tujuan / "rencana.json").write_text(json.dumps(r, separators=(",", ":")), encoding="utf-8")
+    print("studio", round(sum(f.stat().st_size for f in tujuan.iterdir()) / 1e6, 2), "MB,", len(r["elemen"]), "elemen terjadwal")
 
 
 if __name__ == "__main__":
     karya()
-    model()
+    studio()

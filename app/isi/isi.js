@@ -19,8 +19,17 @@ export const TAUTAN = [
   { nama: 'GeoSR', url: 'https://geosr-lab.github.io/', teks: 'Pengolah data praktikum Mekanika Tanah, kalkulator geoteknik, dan latihan soal.', repo: 'https://github.com/geosr-lab/geosr-lab.github.io', utama: true },
   { nama: 'GeoFEM 3D', url: 'https://geosr-lab.github.io/geofem3d/', teks: 'Aplikasi elemen hingga 3D untuk geoteknik, di Windows dan di browser.', repo: 'https://github.com/geosr-lab/geofem3d' },
   { nama: 'Berkas studi kasus RS', url: 'https://github.com/defsayurinda/studi-kasus-rs-batanghari-publik', teks: 'DWG, Excel, IFC, dan RKS yang boleh diunduh. Data simulasi.' },
-  { nama: 'Adaptasi', url: 'https://github.com/defsayurinda/adaptasi', teks: 'Plugin yang membuat AI belajar dari koreksi. Lisensi MIT.' },
   { nama: 'Profil GitHub', url: 'https://github.com/defsayurinda', teks: 'Semua repositori publik saya.' },
+];
+
+// Kemampuan di halaman utama; tiap butir menunjuk karya yang membuktikannya (id di karya.json atau alamat penuh)
+export const KEMAMPUAN = [
+  { judul: 'Geoteknik dan pondasi', teks: 'Kelompok tiang, tiang bor, lereng bertulang, dan penurunan. Hasil model dibandingkan dengan hitungan tangan.', alat: 'PLAXIS 3D, AllPile, SSAP2010, Excel', bukti: [['igc-2026', 'Juara 2 IGC 2026'], ['lomba-lereng-2026', 'Lereng geogrid 10 m']] },
+  { judul: 'Struktur dan gempa', teks: 'Pelat, balok, kolom, dan dinding geser menurut SNI, dengan respons spektrum gempa.', alat: 'OpenSees, ETABS, SAP2000, spColumn', bukti: [['rs-batanghari', 'Rumah sakit 6 lantai'], ['etabs-asrama', 'Gedung asrama']] },
+  { judul: 'BIM dan gambar kerja', teks: 'Model gabungan arsitektur, struktur, dan MEP sampai menjadi lembar DED.', alat: 'Revit, AutoCAD, BIMCraft, IfcOpenShell', bukti: [['https://defsayurinda.github.io/bim-studio/', 'BIM Studio'], ['msb2-gedung-4-lantai', '62 lembar gedung 4 lantai']] },
+  { judul: 'RAB dan jadwal', teks: 'Volume dari model atau gambar, harga satuan, kurva S, dan jalur kritis.', alat: 'Excel, ProjectLibre', bukti: [['rs-batanghari', 'RAB dan jadwal rumah sakit'], ['rab-rumah-2-lantai', 'Rumah 2 lantai']] },
+  { judul: 'Lapangan dan laboratorium', teks: 'Quality control tiang bor, pile cap, dan pembesian. Asisten praktikum mekanika tanah.', alat: 'SPT, sondir, CBR, konsolidasi', bukti: [['kerja-praktik', 'Kerja praktik QC'], ['praktikum-mektan', '15 pengujian tanah']] },
+  { judul: 'Aplikasi untuk teknik', teks: 'Kalkulator dan analisis elemen hingga yang bisa dipakai langsung di browser.', alat: 'Python, JavaScript, Git', bukti: [['https://geosr-lab.github.io/', 'GeoSR'], ['https://geosr-lab.github.io/geofem3d/', 'GeoFEM 3D']] },
 ];
 
 export const PENGALAMAN_TAMBAHAN = [
@@ -52,10 +61,63 @@ export const SKILL_LUAR = [
   { nama: 'adaptasi', oleh: 'buatan sendiri', url: 'https://github.com/defsayurinda/adaptasi', fungsi: 'Menyaring koreksi menjadi pelajaran berskor.' },
   { nama: 'graphify', oleh: 'Graphify-Labs', url: 'https://github.com/Graphify-Labs/graphify', fungsi: 'Mengubah folder kerja menjadi peta pengetahuan yang bisa ditanya.' },
   { nama: 'bang-motion', oleh: 'bangtutorial', url: 'https://github.com/bangtutorial/bang-motion', fungsi: 'Animasi judul dan video pendek di browser.' },
+  { nama: 'ui-ux-pro-max', oleh: 'nextlevelbuilder', url: 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill', fungsi: 'Aturan warna, huruf, dan daftar periksa antarmuka. Dipakai untuk menyelaraskan semua web saya.' },
   { nama: 'frontend-design', oleh: 'Anthropic', url: 'https://github.com/anthropics/skills', fungsi: 'Panduan desain antarmuka.' },
   { nama: 'prompt-master', oleh: 'nidhinjs', url: 'https://github.com/nidhinjs/prompt-master', fungsi: 'Menulis perintah untuk alat AI lain.' },
   { nama: 'ponytail', oleh: 'DietrichGebert', url: 'https://github.com/DietrichGebert/ponytail', fungsi: 'Menjaga kode tetap kecil. Terpasang, sekarang dimatikan.' },
 ];
+
+// Skill resmi Anthropic yang ikut di aplikasi Claude dan sering dipakai
+export const SKILL_BAWAAN = [
+  ['docx, xlsx, pptx, pdf', 'Membuat dan mengubah berkas Office dan PDF'],
+  ['deep-research', 'Riset banyak sumber sampai jadi laporan'],
+  ['dataviz', 'Grafik yang terbaca dan konsisten'],
+  ['code-review, simplify', 'Memeriksa dan merapikan kode sebelum digabung'],
+  ['skill-creator', 'Membuat dan menguji skill baru'],
+  ['loop, schedule', 'Tugas berulang dan terjadwal'],
+];
+
+// Contoh nyata: dari kalimat biasa sampai hasil
+export const RESEP = [
+  { tugas: 'Melanjutkan pekerjaan kemarin', ketik: 'lanjut', terjadi: 'AI membaca progres dan langsung mengerjakan langkah berikutnya.', pakai: 'lanjut' },
+  { tugas: 'Menghitung pondasi', ketik: 'Hitung daya dukung tiang bor 800 mm dari data SPT ini, cek dengan dua metode', terjadi: 'Hitungan dengan sumber rumus, tabel pembanding, dan Excel berumus hidup.', pakai: 'defsa-yurinda-skill, dokumen-unja' },
+  { tugas: 'Menggambar DED', ketik: 'Buat denah pondasi di CAD dari tabel ini', terjadi: 'Jendela CAD terbuka, gambar berkop dibuat, lalu teks bertumpuk diperiksa.', pakai: 'kendali-aplikasi + MCP CADCraft' },
+  { tugas: 'Membuat model BIM', ketik: 'Bangun struktur lantai 1 sampai 6 dan ekspor IFC', terjadi: 'Model 3D dibangun dari data, volumenya dibandingkan dengan RAB.', pakai: 'kendali-aplikasi + MCP BIMCraft' },
+  { tugas: 'Merapikan laporan', ketik: 'Rapikan laporan ini sesuai format UNJA, lalu cek sebelum kirim', terjadi: 'Margin, judul, tabel, dan rujukan dibetulkan. Temuannya didaftar.', pakai: 'dokumen-unja, audit-berkas' },
+  { tugas: 'Membuat situs atau video', ketik: 'Buat halaman untuk karya ini, cek di HP dan laptop', terjadi: 'Halaman dibuat, dibuka di browser sungguhan, dan difoto sebagai bukti.', pakai: 'ui-ux-pro-max, bang-motion' },
+];
+
+export const MCP_ALUR = [
+  { judul: 'Saya meminta', teks: 'Kalimat biasa, misalnya "buat denah pondasi di CAD".' },
+  { judul: 'Claude memilih alat', teks: 'Tiap server MCP punya daftar alat. Claude memilih yang cocok dan mengisi datanya.' },
+  { judul: 'Server MCP menerjemahkan', teks: 'Program kecil di laptop mengubah permintaan itu menjadi perintah aplikasi.' },
+  { judul: 'Aplikasi bekerja', teks: 'CAD, BIM, atau Blender menggambar di jendela yang terlihat. Hasilnya dikirim balik untuk diperiksa.' },
+];
+
+export const MCP = [
+  { nama: 'BIMCraft', jenis: 'Di laptop', fungsi: 'Membangun dan memeriksa model BIM, menyimpan IFC.', coba: 'tambah kolom K1 di as A sampai H' },
+  { nama: 'CADCraft', jenis: 'Di laptop', fungsi: 'Menggambar DWG di jendela yang terbuka: garis, ukuran, arsir, dan kop.', coba: 'gambar detail pile cap PC-4' },
+  { nama: 'Blender', jenis: 'Di laptop', fungsi: 'Menyusun adegan, bahan, kamera, dan render.', coba: 'render gedung ini saat senja' },
+  { nama: 'Google Drive', jenis: 'Konektor akun', fungsi: 'Mencari dan membaca berkas di Drive.', coba: 'cari berkas RAB terbaru di Drive' },
+  { nama: 'Canva', jenis: 'Konektor akun', fungsi: 'Membuat dan menyunting desain.', coba: 'buat poster dari ringkasan ini' },
+  { nama: 'Browser', jenis: 'Bawaan aplikasi', fungsi: 'Membuka situs, mengisi formulir uji, dan memotret hasilnya.', coba: 'cek situs saya di ukuran HP' },
+  { nama: 'Kendali layar', jenis: 'Bawaan aplikasi', fungsi: 'Mengeklik aplikasi yang belum punya MCP, setelah saya izinkan.', coba: 'buka QGIS dan ekspor petanya' },
+];
+
+export const MCP_PASANG = [
+  'Letakkan berkas .mcp.json di folder proyek. Isinya nama server dan perintah untuk menjalankannya.',
+  'Buka folder itu di Claude, setujui servernya sekali.',
+  'Buka aplikasinya lebih dulu bila servernya menyambung ke jendela.',
+  'Ketik /mcp di terminal Claude untuk melihat status atau menyambung ulang.',
+];
+export const MCP_CONTOH = `{
+  "mcpServers": {
+    "blender": {
+      "command": "uvx",
+      "args": ["mcp-for-blender"]
+    }
+  }
+}`;
 
 export const SESI = [
   { judul: 'Buka', teks: 'Ketik "lanjut". AI membaca posisi terakhir dari berkas progres, bukan dari ingatannya.' },
