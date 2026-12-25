@@ -85,7 +85,7 @@ export function buatAdegan(wadah, dasar, hemat) {
     ukur();
     // siapkan semua bahan (siang, alat proyek, gedung jadi) sebelum tampil supaya guliran pertama tidak tersendat
     await studio.suasana('siang');
-    for (const p of [2, 3, 4.5]) { kini = p; susun(true); }
+    for (const p of [1, 2, 3, 4.5, 5.5]) { kini = p; susun(true); }
     kini = tuju;
     susun(true);
     susun(false);

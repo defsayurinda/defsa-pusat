@@ -43,7 +43,7 @@ const kartu = (k) => `<li class="karya" data-jenis="${e(k.jenis.join('|'))}"${k.
 <h3>${e(k.judul)}</h3><p class="hasil">${e(k.hasil)}</p><p class="acara">${e(k.acara)}</p></a></li>`;
 
 const karya = () => {
-  const urut = [...data.karya].sort((a, b) => b.unggulan - a.unggulan);
+  const urut = [...data.karya].sort((a, b) => b.unggulan - a.unggulan || Boolean(b.gambar) - Boolean(a.gambar));
   return bagian('karya', 'terang', `${kepala('karya', `${data.karya.length} karya, dari praktikum sampai lomba nasional.`, 'Tiap karya punya halaman sendiri berisi masalah, langkah, hasil, dan peran saya.')}
 <div class="saring" role="group" aria-label="Saring karya"><button type="button" aria-pressed="true" data-saring="">Semua</button>${data.jenis.filter((j) => data.karya.some((k) => k.jenis.includes(j))).map((j) => `<button type="button" aria-pressed="false" data-saring="${e(j)}">${e(j)}</button>`).join('')}</div>
 <p class="jumlah" role="status" aria-live="polite"></p>

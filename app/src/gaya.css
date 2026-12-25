@@ -215,7 +215,8 @@ html:not(.js) [role=tablist], .js [role=tabpanel] h3 { display: none; }
 
 .kaki { background: #081226; color: var(--redup-malam); padding: 3rem 0 6rem; font-size: .95rem; }
 .kaki .lebar { display: grid; grid-template-columns: 1fr 1.4fr 1.6fr; gap: 2rem; }
-.kaki b { color: var(--teks-malam); font-size: 1.1rem; }
+.kaki h2 { color: var(--teks-malam); font-size: 1.5rem; margin-bottom: .5rem; }
+.kaki .kecil-teks { font-size: .9rem; line-height: 1.7; }
 .kaki ul { display: flex; flex-wrap: wrap; align-content: start; gap: .3rem 1.2rem; }
 .kaki li a { display: inline-block; padding: .35rem 0; }
 
