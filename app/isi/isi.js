@@ -15,7 +15,7 @@ export const TAHAP = [
 
 export const TAUTAN = [
   { nama: 'Portofolio', url: 'https://geosr-lab.github.io/portofolio/', teks: 'Semua karya dengan masalah, langkah, hasil, dan berkas unduhan.', repo: 'https://github.com/geosr-lab/portofolio', utama: true },
-  { nama: 'BIM Studio', url: 'https://defsayurinda.github.io/bim-studio/', teks: 'Rumah sakit yang sama, bisa diputar dan diklik: model, jadwal, biaya, dan gambar.', repo: 'https://github.com/defsayurinda/bim-studio', utama: true },
+  { nama: 'BIM Studio', url: 'https://defsayurinda.github.io/bim-studio/', teks: 'Rumah sakit yang sama, bisa diputar, diukur, dan dimasuki: struktur, arsitektur, MEP, jadwal, biaya, dan gambar.', repo: 'https://github.com/defsayurinda/bim-studio', utama: true },
   { nama: 'GeoSR', url: 'https://geosr-lab.github.io/', teks: 'Pengolah data praktikum Mekanika Tanah, kalkulator geoteknik, dan latihan soal.', repo: 'https://github.com/geosr-lab/geosr-lab.github.io', utama: true },
   { nama: 'GeoFEM 3D', url: 'https://geosr-lab.github.io/geofem3d/', teks: 'Aplikasi elemen hingga 3D untuk geoteknik, di Windows dan di browser.', repo: 'https://github.com/geosr-lab/geofem3d' },
   { nama: 'Berkas studi kasus RS', url: 'https://github.com/defsayurinda/studi-kasus-rs-batanghari-publik', teks: 'DWG, Excel, IFC, dan RKS yang boleh diunduh. Data simulasi.' },

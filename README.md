@@ -52,3 +52,7 @@ aplikasi, repo, skill, dan aturan Claude. Hanya akun GitHub saya yang bisa melew
 | Claude di web dan HP | Unggah zip skill dari `paket_claude_ai.py` di repo setup |
 
 Yang tidak ikut: login dan kunci API, folder kerja yang hanya ada di laptop, dan aplikasi berlisensi.
+
+## Lisensi
+
+Kode memakai [MIT](LICENSE). Teks, gambar, dan model: hak cipta Defsa Yurinda; boleh dirujuk dengan menyebut sumber.
