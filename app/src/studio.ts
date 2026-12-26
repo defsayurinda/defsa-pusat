@@ -27,6 +27,8 @@ export interface Studio {
   pohonTapak: Group;
   lingkungan: Group;
   siap: Promise<void>;
+  /** Muat model tambahan (mep.glb) ke adegan dan ke meshes; warna dari berkasnya. */
+  tambah(nama: string): Promise<Mesh[]>;
   suasana(s: Suasana): Promise<void>;
   /** Minggu mulai dan selesai per GlobalId; null = tampil jadi semua. */
   jadwal(r: Map<string, [number, number]> | null): void;
@@ -167,7 +169,11 @@ function permukaan(n: string): { warna: string; kasar?: string; pancar?: string 
   }
   if (n === 'lampu') return { warna: '', pancar: 'totalEmissiveRadiance += vec3(1., .78, .48) * (.15 + uMalam * 9.);' };
   if (n === 'lampu_merah') return { warna: '', pancar: 'totalEmissiveRadiance += vec3(.5, .02, .01) * (.1 + uMalam * .6);' };
-  if (n === 'biru') return { warna: '', pancar: 'totalEmissiveRadiance += vec3(.03, .17, .6) * uMalam * 2.2;' };
+  // hanya muka depan yang terang; sisi tebal huruf dibuat gelap supaya tulisan terbaca dari samping
+  if (n === 'biru') {
+    const muka = 'float muka = max(step(.9, ab.z), step(.9, ab.x) * step(8.0, vDunia.x));';
+    return { warna: `${muka} diffuseColor.rgb *= mix(.22, 1., muka);`, pancar: 'totalEmissiveRadiance += vec3(.10, .30, .85) * uMalam * mix(.05, 2.4, muka);' };
+  }
   if (n === 'putih') return { warna: '', pancar: 'totalEmissiveRadiance += vec3(1.) * uMalam * 2.;' };
   return { warna: '' };
 }
@@ -496,15 +502,23 @@ export function buatStudio(renderer: WebGLRenderer, url: (nama: string) => strin
   let ids: string[] = [];
   let data = new Float32Array(4);
   const muatModel = Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url('model.glb')), fetch(url('model.json')).then((r) => r.json()) as Promise<{ pohon: Pohon[] }>, muatPohon]).then(([gltf, info]) => {
-    const urut = new Map<string, number>();
-    gltf.scene.updateMatrixWorld(true);
-    gltf.scene.traverse((o) => { if (o instanceof Mesh) meshes.push(o); });
-    const batas: number[][] = [];
+    daftarkan(gltf.scene, false);
+    tanam(pohonTapak, info.pohon, tinggi, true);
+  });
+  /** Pasang bahan studio dan nomor elemen (untuk 4D) pada semua mesh sebuah glb. */
+  function daftarkan(akar: Object3D, mep: boolean) {
+    const urut = new Map(ids.map((id, i) => [id, i]));
+    akar.updateMatrixWorld(true);
+    const baru: Mesh[] = [];
+    akar.traverse((o) => { if (o instanceof Mesh) baru.push(o); });
+    meshes.push(...baru);
+    const lama = ids.length;
+    const batas: number[][] = ids.map(() => []);
     const bahan = new Map<string, MeshStandardMaterial>();
     const p = new Vector3();
-    for (const m of meshes) {
+    for (const m of baru) {
       simpan(m.geometry);
-      const n = String(m.userData.bahan);
+      const kunci = String(m.userData.bahan), n = mep ? 'mep' : kunci;
       const idx = m.geometry.index!.array, pos = m.geometry.getAttribute('position');
       const el = new Float32Array(pos.count);
       for (const [id, a, k] of m.userData.elemen as RentangEl[]) {
@@ -519,7 +533,7 @@ export function buatStudio(renderer: WebGLRenderer, url: (nama: string) => strin
         }
       }
       m.geometry.setAttribute('aEl', new BufferAttribute(el, 1));
-      let mat = bahan.get(n);
+      let mat = bahan.get(kunci);
       if (!mat) {
         mat = simpan((m.material as MeshStandardMaterial).clone());
         mat.side = DoubleSide;
@@ -527,26 +541,28 @@ export function buatStudio(renderer: WebGLRenderer, url: (nama: string) => strin
         mat.envMapIntensity = n.startsWith('kaca') ? 1.15 : 1;
         if (n === 'kaca_pita' || n === 'kaca_tirai') mat.color.multiplyScalar(0.35);
         tambal(mat, n);
-        bahan.set(n, mat);
+        bahan.set(kunci, mat);
       }
       (m.material as Material).dispose();
       m.material = mat;
       m.customDepthMaterial = bahanBayang(n);
-      m.castShadow = !['air', 'rumput', 'lereng', 'marka_putih', 'marka_kuning', 'aspal'].includes(n);
+      m.castShadow = !mep && !['air', 'rumput', 'lereng', 'marka_putih', 'marka_kuning', 'aspal'].includes(n);
       m.receiveShadow = true;
       if (n === 'air') m.userData.sembunyi = true; // digantikan sungai penuh
     }
     ids = [...urut.keys()];
     const baris = Math.ceil(ids.length / N_EL);
+    const sebelum = data;
     data = new Float32Array(N_EL * baris * 4);
-    batas.forEach(([a, b], i) => data.set([0, 1, a, b], i * 4));
+    if (lama) data.set(sebelum.subarray(0, lama * 4));
+    batas.forEach(([a, b], i) => { if (i >= lama) data.set([0, 1, a, b], i * 4); });
     const t = simpan(new DataTexture(data, N_EL, baris, RGBAFormat, FloatType));
     t.magFilter = t.minFilter = NearestFilter;
     t.needsUpdate = true;
     seragam.uEl.value = t;
-    scene.add(gltf.scene);
-    tanam(pohonTapak, info.pohon, tinggi, true);
-  });
+    scene.add(akar);
+    return baru;
+  }
   let bayangLalu = 0;
   const siap = Promise.all([muatModel, suasana('siang'), ...tunggu]).then(() => { renderer.shadowMap.needsUpdate = true; });
 
@@ -597,6 +613,7 @@ export function buatStudio(renderer: WebGLRenderer, url: (nama: string) => strin
 
   return {
     scene, meshes, pohonTapak, lingkungan, siap, suasana, ukuran, render,
+    tambah: async (nama) => daftarkan((await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url(nama))).scene, true),
     jadwal(r) {
       seragam.u4d.value = r ? 1 : 0;
       if (r) {

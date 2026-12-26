@@ -70,14 +70,21 @@ if ($('#panggung')) {
     const i = tahap.findIndex((r) => r.bottom > tinggi * 0.5);
     return i < 0 ? 7 : i + 1 + ((tinggi * 0.5 - tahap[i].top) / tahap[i].height - 0.5) * 0.98;
   };
+  // teks tahap memudar sebelum menyentuh judul cerita yang menempel di atas
+  const judulCerita = $('.cerita-kepala'), kartu = $$('.kartu-tahap');
+  const pudarkan = () => {
+    if (getComputedStyle(judulCerita).position !== 'sticky') return;
+    const batas = judulCerita.getBoundingClientRect().bottom;
+    for (const k of kartu) for (const x of k.children) x.style.opacity = Math.min(1, Math.max(0, (x.getBoundingClientRect().top - batas) / 70));
+  };
   let adegan = null;
   const gulir = () => {
     atas.classList.toggle('padat', scrollY > 40);
     const usai = cerita.getBoundingClientRect().bottom <= 0;
     panggung.classList.toggle('usai', usai);
-    $('#jeda').hidden = !adegan || usai;
+    $('#jeda').hidden = !adegan || cerita.getBoundingClientRect().bottom < innerHeight; // tidak menutupi bagian sesudah cerita
     adegan?.tampak(!usai);
-    if (!usai) adegan?.maju(posisi());
+    if (!usai) { pudarkan(); adegan?.maju(posisi()); }
   };
   addEventListener('scroll', gulir, { passive: true });
   addEventListener('resize', gulir);
